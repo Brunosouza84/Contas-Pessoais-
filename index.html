@@ -877,55 +877,191 @@ render=function(){
 $("cad").innerHTML="";$("cad").style.display="none";
 render();
 </script>
-<style id="portrait-fix">
+<style id="portrait-fix-v3">
 @media(max-width:699px){
+  /* Header estilo Dinzo: avatar + saudação à esquerda, mês + olho + sino à direita */
   header.top{
-    display:grid;
-    grid-template-columns:minmax(0,1fr) auto;
+    display:flex;
+    flex-direction:row;
+    flex-wrap:nowrap;
     align-items:center;
-    gap:8px 10px;
+    justify-content:space-between;
+    gap:8px;
     padding:12px 14px 8px;
+    background:transparent;
+    border:0;
   }
-  header.top #hello{min-width:0}
-  header.top .hi{gap:8px;min-width:0}
+  header.top #hello{min-width:0;flex:1 1 auto}
+  header.top .hi{display:flex;align-items:center;gap:10px;min-width:0}
+  header.top #av{width:38px;height:38px;font-size:15px;flex:none}
   header.top h1{
-    font-size:18px;
-    line-height:1.15;
+    font-size:17px;
+    font-weight:700;
+    line-height:1.2;
     white-space:nowrap;
     overflow:hidden;
     text-overflow:ellipsis;
+    letter-spacing:-.02em;
   }
   header.top .m{display:none}
   header.top .tools{
-    gap:6px;
+    display:flex;
+    align-items:center;
+    gap:4px;
     flex-wrap:nowrap;
-    justify-content:flex-end;
+    flex:none;
   }
-  header.top .mesnav{padding:2px;gap:2px}
-  header.top .mesnav button{padding:4px 7px;font-size:13px}
-  header.top .mesnav b{min-width:52px;font-size:11px}
-  header.top .eye,header.top #bell{width:32px;height:32px;font-size:15px}
-  header.top #btnSync{padding:6px;width:32px;height:32px;justify-content:center}
-  header.top #btnSync .dot{margin:0}
+  header.top .mesnav{
+    background:transparent;
+    border:0;
+    padding:0;
+    gap:0;
+  }
+  header.top .mesnav button{
+    padding:4px 3px;
+    font-size:14px;
+    color:var(--m);
+  }
+  header.top .mesnav b{
+    min-width:0;
+    font-size:13px;
+    font-weight:600;
+    color:var(--t);
+    padding:0 2px;
+  }
+  header.top .eye,header.top #bell{
+    width:32px;height:32px;
+    background:transparent;
+    border:0;
+    color:var(--t);
+    font-size:17px;
+    display:inline-grid;
+    place-items:center;
+  }
+  header.top #bell sup{top:1px;right:1px;font-size:9px;padding:0 4px}
+  header.top #btnSync{
+    display:inline-flex;
+    width:26px;height:26px;
+    padding:0;
+    background:transparent;
+    border:0;
+    justify-content:center;
+    flex:none;
+  }
+  header.top #btnSync #syncTxt{display:none}
+  header.top #btnSync .dot{width:8px;height:8px;margin:0}
 
-  .page{padding:6px 12px 118px !important}
-  .dz{max-width:100%;gap:10px}
-  .dz .x{padding:13px 14px;border-radius:16px}
-  .dz .step{padding:10px 12px;border-radius:14px}
-  .dz .val{font-size:28px}
-  .dz .two{grid-template-columns:1fr 1fr;gap:8px}
-  .dz .it{gap:10px;align-items:center}
-  .dz .it b{font-size:14px;line-height:1.25}
-  .dz .it .n span{display:block;font-size:12px}
+  /* Conteúdo principal */
+  .page{padding:4px 14px 118px !important}
+  .dz{max-width:100%;gap:12px}
 
+  /* Banner amarelo suave */
+  .dz .step{
+    background:#fff7e0;
+    border:1px solid #f4e2b3;
+    border-radius:16px;
+    padding:12px 14px;
+    gap:12px;
+    font-size:13px;
+    line-height:1.3;
+    box-shadow:0 2px 8px #00000006;
+  }
+  .dz .step b{font-size:13.5px}
+
+  /* Cartões brancos limpos */
+  .dz .x{
+    border-radius:18px;
+    padding:16px;
+    box-shadow:0 4px 16px #1b3a6b0a;
+    border:1px solid var(--b);
+  }
+  .dz .val{
+    font-size:32px;
+    font-weight:800;
+    letter-spacing:-.03em;
+    margin:4px 0 2px;
+  }
+  .dz .val small{font-size:19px;font-weight:600;color:var(--m)}
+  .dz .two{
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin:10px 0 8px;
+  }
+  .dz .two div{
+    background:var(--s2);
+    border-radius:12px;
+    padding:10px 12px;
+    font-size:12px;
+    color:var(--m);
+  }
+  .dz .two b{font-size:18px;margin-top:2px;letter-spacing:-.02em}
+
+  /* Lista Próximos 30 dias */
+  .dz .it{gap:12px;padding:12px 0}
+  .dz .dt{
+    width:40px;
+    background:transparent;
+    padding:0;
+    font-size:16px;
+    font-weight:800;
+    line-height:1.1;
+  }
+  .dz .dt small{font-size:9px;font-weight:600;color:var(--m);margin-top:1px}
+  .dz .it .n b{font-size:14px;font-weight:700;margin-bottom:2px}
+  .dz .it .n span{font-size:12px;display:block}
+  .dz .it > span.at{font-size:13.5px;font-weight:700;white-space:nowrap}
+  .dz .ck{width:28px;height:28px;border:1px solid var(--b);background:var(--s);color:var(--m);font-size:13px;flex:none}
+
+  /* Barra de navegação flutuante + botão redondo */
   #dzn{
-    left:10px;right:10px;
-    bottom:calc(8px + env(safe-area-inset-bottom));
-    gap:8px;
+    left:16px;right:16px;
+    bottom:calc(12px + env(safe-area-inset-bottom));
+    gap:10px;
+    align-items:center;
   }
-  #dzn nav{padding:4px 6px;gap:2px}
-  #dzn nav button{padding:8px 10px;font-size:18px;line-height:1}
-  #dzn .pig{width:52px;height:52px;font-size:24px;flex:none}
+  #dzn nav{
+    margin:0;
+    flex:1;
+    display:flex;
+    justify-content:space-around;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border:1px solid var(--b);
+    border-radius:99px;
+    padding:6px 8px;
+    box-shadow:0 10px 30px #1b3a6b1f;
+  }
+  body:not([data-theme="dinzo"]):not([data-theme="buddie"]):not([data-theme="light"]) #dzn nav{
+    background:var(--s);
+  }
+  #dzn nav button{
+    border:0;
+    background:none;
+    border-radius:99px;
+    font-size:19px;
+    width:44px;height:40px;
+    padding:0;
+    display:grid;
+    place-items:center;
+    color:var(--m);
+  }
+  #dzn nav button.on{
+    background:#1269c91c;
+    color:#1269c9;
+  }
+  #dzn .pig{
+    width:54px;height:54px;
+    border-radius:50%;
+    font-size:26px;
+    padding:0;
+    border:1px solid var(--b);
+    background:rgba(255,255,255,.96);
+    box-shadow:0 10px 30px #1b3a6b26;
+    display:grid;
+    place-items:center;
+    flex:none;
+  }
 }
 </style>
 <script>
@@ -948,6 +1084,10 @@ render();
     if(aba === "resumo" && $("hello")){
       const h = new Date().getHours(), nome = L("contas_nome") || "";
       $("hello").innerHTML = `<div class="hi"><button id="av" onclick="mudaNome()" aria-label="Seu nome">${esc(nome.charAt(0).toUpperCase()||"🙂")}</button><h1>${h<12?"Bom dia":h<18?"Boa tarde":"Boa noite"}${nome?", "+esc(nome):""}!</h1></div>`;
+    }
+    if($("mesnav") && window.innerWidth < 700){
+      const nmes = MES[+mes.slice(5) - 1];
+      $("mesnav").innerHTML = `<button onclick="mudaMes(-1)" aria-label="Mês anterior">‹</button><b>${nmes}</b><button onclick="mudaMes(1)" aria-label="Próximo mês">›</button>`;
     }
     dzn.innerHTML = `<nav>${[["resumo","🏠","Início"],["mes","🧾","Lançamentos"],["sonhos","🏆","Sonhos"],["graf","◔","Gráficos"]].map(a=>`<button class="${aba==a[0]?"on":""}" aria-label="${a[2]}" onclick="vai('${a[0]}')">${a[1]}</button>`).join("")}<button aria-label="Mais" onclick="mais()">☰</button></nav><button class="pig" aria-label="Novo lançamento" onclick="rapido()">🐷</button>`;
   };
