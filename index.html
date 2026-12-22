@@ -448,7 +448,7 @@ function aplicarTema(id, salvar = true) {
   if (!TEMAS.some(t => t.id === id)) id = "buddie";
   temaAtual = id;
   document.body.dataset.theme = id;
-  if (salvar) S("contas_tema", id);
+  if (salvar) { S("contas_tema", id); if (typeof nuvem === "function" && nuvem() && typeof sess !== "undefined" && sess) touchMetaAndPush(); }
   const el = document.querySelector("#app .theme-option.selected");
   if (el) el.classList.remove("selected");
   const atual = document.querySelector('#app .theme-option[data-theme="' + id + '"]');
@@ -614,13 +614,47 @@ function sair() {
 const horaAgora = () => { const d = new Date(); return pad(d.getHours()) + ":" + pad(d.getMinutes()) };
 
 let tm;
+function getMetaCloud() {
+  return {
+    nome: L("contas_nome") || "",
+    email: L("contas_email") || "",
+    saldoAj: Number(L("contas_saldo_aj") || 0),
+    tema: L("contas_tema") || "",
+    metaT: Number(L("contas_meta_t") || 0)
+  };
+}
+function applyMetaCloud(meta) {
+  if (!meta || typeof meta !== "object") return false;
+  let changed = false;
+  const curT = Number(L("contas_meta_t") || 0);
+  const remT = Number(meta.metaT || 0);
+  if (remT <= curT) return false;
+  if (typeof meta.nome === "string" && meta.nome !== (L("contas_nome") || "")) { S("contas_nome", meta.nome); changed = true; }
+  if (typeof meta.email === "string" && meta.email !== (L("contas_email") || "")) { S("contas_email", meta.email); changed = true; }
+  if (meta.saldoAj != null && String(meta.saldoAj) !== (L("contas_saldo_aj") || "0")) { S("contas_saldo_aj", String(Number(meta.saldoAj) || 0)); changed = true; }
+  if (meta.tema && TEMAS.some(t => t.id === meta.tema) && meta.tema !== temaAtual) { aplicarTema(meta.tema, true); changed = true; }
+  S("contas_meta_t", String(remT));
+  return changed;
+}
+function touchMetaAndPush() {
+  S("contas_meta_t", String(Date.now()));
+  push();
+}
+function payloadNuvem() {
+  return {
+    ...D,
+    t: D.t || Date.now(),
+    meta: getMetaCloud()
+  };
+}
+
 function push(manual = false) {
   if (!nuvem() || !sess) return;
   clearTimeout(tm);
   st("pe", "Salvando na nuvem…", true);
   tm = setTimeout(async () => {
     try {
-      const r = await fetch(await dbUrl(), { method: "PUT", body: JSON.stringify(D) });
+      const r = await fetch(await dbUrl(), { method: "PUT", body: JSON.stringify(payloadNuvem()) });
       if (!r.ok) throw new Error(r.status);
       ultSync = horaAgora();
       st("ok", "Sincronizado • " + ultSync);
@@ -640,15 +674,25 @@ async function pull(manual = false) {
     if (!r.ok) throw new Error(r.status);
     const j = await r.json();
     if (j === null) {
-      if (D.t) { await push(manual); return; }
-    } else if ((j.t || 0) > D.t) {
-      if (!manual && document.activeElement && /INPUT|SELECT/.test(document.activeElement.tagName)) return;
-      D = norm(j);
-      S("contas_v1", JSON.stringify(D));
-      render();
-    } else if (D.t > (j.t || 0)) {
-      await push(manual);
-      return;
+      if (D.t || Number(L("contas_meta_t") || 0)) { await push(manual); return; }
+    } else {
+      const editing = !manual && document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
+      let didUpdate = false;
+      if ((j.t || 0) > D.t && !editing) {
+        D = norm(j);
+        S("contas_v1", JSON.stringify(D));
+        didUpdate = true;
+      }
+      if (j.meta && applyMetaCloud(j.meta)) {
+        didUpdate = true;
+      }
+      if (didUpdate) render();
+      const remMetaT = (j.meta && Number(j.meta.metaT || 0)) || 0;
+      const locMetaT = Number(L("contas_meta_t") || 0);
+      if (D.t > (j.t || 0) || locMetaT > remMetaT) {
+        await push(manual);
+        return;
+      }
     }
     ultSync = horaAgora();
     st("ok", "Sincronizado • " + ultSync);
@@ -659,7 +703,8 @@ async function pull(manual = false) {
   }
 }
 
-setInterval(() => { if (!document.hidden) pull() }, 15000);
+setInterval(() => { if (!document.hidden) pull() }, 8000);
+window.addEventListener("focus", () => { pull() });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) pull() });
 if (nuvem()) st("pe", sess ? "Conectando…" : "Fazer login");
 aplicarTema(temaAtual, false); render(); pull();
@@ -727,7 +772,7 @@ function saldoBase(){
 function ajustaSaldo(){
   const r=prompt("Quanto você tem hoje nas contas? (R$)");if(r===null)return;
   const n=parseFloat(r.replace(/\./g,"").replace(",","."));if(isNaN(n))return;
-  S("contas_saldo_aj",String(n-saldoBase()));render();
+  S("contas_saldo_aj",String(n-saldoBase()));touchMetaAndPush();render();
 }
 function mudaNome(){const n=prompt("Como quer ser chamado?",L("contas_nome")||"");if(n!==null){S("contas_nome",n.trim());render()}}
 function proximos(){
@@ -791,7 +836,7 @@ function mudaNome(){
 const fechaCad=()=>{$("cad").style.display="none";$("cad").innerHTML=""};
 function salvaPerfil(e){
   e.preventDefault();const f=e.target,n=f.nome.value.trim();if(!n)return f.nome.focus();
-  S("contas_nome",n);S("contas_email",f.email.value.trim());fechaCad();render();
+  S("contas_nome",n);S("contas_email",f.email.value.trim());fechaCad();touchMetaAndPush();render();
 }
 const renderPerfil=render;
 render=function(){
@@ -871,7 +916,6 @@ render=function(){
   }else if(sess&&!L("contas_nome")){
     const p=lerJ("contas_p_"+sess.uid);
     if(p&&p.contas_nome){S("contas_nome",p.contas_nome);if(p.contas_saldo_aj)S("contas_saldo_aj",p.contas_saldo_aj);renderPerfil()}
-    else if(!$("cad").innerHTML)mudaNome();
   }
 };
 $("cad").innerHTML="";$("cad").style.display="none";
