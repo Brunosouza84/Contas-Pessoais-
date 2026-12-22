@@ -877,4 +877,81 @@ render=function(){
 $("cad").innerHTML="";$("cad").style.display="none";
 render();
 </script>
+<style id="portrait-fix">
+@media(max-width:699px){
+  header.top{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;
+    gap:8px 10px;
+    padding:12px 14px 8px;
+  }
+  header.top #hello{min-width:0}
+  header.top .hi{gap:8px;min-width:0}
+  header.top h1{
+    font-size:18px;
+    line-height:1.15;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  header.top .m{display:none}
+  header.top .tools{
+    gap:6px;
+    flex-wrap:nowrap;
+    justify-content:flex-end;
+  }
+  header.top .mesnav{padding:2px;gap:2px}
+  header.top .mesnav button{padding:4px 7px;font-size:13px}
+  header.top .mesnav b{min-width:52px;font-size:11px}
+  header.top .eye,header.top #bell{width:32px;height:32px;font-size:15px}
+  header.top #btnSync{padding:6px;width:32px;height:32px;justify-content:center}
+  header.top #btnSync .dot{margin:0}
+
+  .page{padding:6px 12px 118px !important}
+  .dz{max-width:100%;gap:10px}
+  .dz .x{padding:13px 14px;border-radius:16px}
+  .dz .step{padding:10px 12px;border-radius:14px}
+  .dz .val{font-size:28px}
+  .dz .two{grid-template-columns:1fr 1fr;gap:8px}
+  .dz .it{gap:10px;align-items:center}
+  .dz .it b{font-size:14px;line-height:1.25}
+  .dz .it .n span{display:block;font-size:12px}
+
+  #dzn{
+    left:10px;right:10px;
+    bottom:calc(8px + env(safe-area-inset-bottom));
+    gap:8px;
+  }
+  #dzn nav{padding:4px 6px;gap:2px}
+  #dzn nav button{padding:8px 10px;font-size:18px;line-height:1}
+  #dzn .pig{width:52px;height:52px;font-size:24px;flex:none}
+}
+</style>
+<script>
+(function(){
+  const prev = window.render;
+  window.render = function(){
+    prev();
+    const fora = (typeof nuvem === "function" && nuvem()) && !sess;
+    const dzn = $("dzn");
+    if(!dzn) return;
+    dzn.style.visibility = fora ? "hidden" : "";
+    if(fora) return;
+    if(!$("bell") && $("eye")){
+      $("eye").insertAdjacentHTML("afterend",'<button id="bell" aria-label="Contas a pagar" onclick="irProx()"></button>');
+    }
+    if($("bell") && typeof proximos === "function"){
+      const n = proximos().length;
+      $("bell").innerHTML = "🔔" + (n ? "<sup>" + n + "</sup>" : "");
+    }
+    if(aba === "resumo" && $("hello")){
+      const h = new Date().getHours(), nome = L("contas_nome") || "";
+      $("hello").innerHTML = `<div class="hi"><button id="av" onclick="mudaNome()" aria-label="Seu nome">${esc(nome.charAt(0).toUpperCase()||"🙂")}</button><h1>${h<12?"Bom dia":h<18?"Boa tarde":"Boa noite"}${nome?", "+esc(nome):""}!</h1></div>`;
+    }
+    dzn.innerHTML = `<nav>${[["resumo","🏠","Início"],["mes","🧾","Lançamentos"],["sonhos","🏆","Sonhos"],["graf","◔","Gráficos"]].map(a=>`<button class="${aba==a[0]?"on":""}" aria-label="${a[2]}" onclick="vai('${a[0]}')">${a[1]}</button>`).join("")}<button aria-label="Mais" onclick="mais()">☰</button></nav><button class="pig" aria-label="Novo lançamento" onclick="rapido()">🐷</button>`;
+  };
+  if(document.readyState !== "loading") window.render();
+})();
+</script>
 </body></html>
