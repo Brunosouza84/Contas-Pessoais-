@@ -108,7 +108,7 @@ main{max-width:none;padding:0}
 }
 /* botões menores */
 #menu button,.side-foot button{padding:7px 10px;font-size:13px;gap:10px;border-radius:8px}
-#menu{gap:1px}.side{padding:18px 12px;gap:16px}.shell{grid-template-columns:208px 1fr}
+#menu{gap:1px}.side{padding:18px 12px;gap:16px}@media(min-width:901px){.shell{grid-template-columns:208px 1fr}}
 .tools>button.p{padding:7px 14px;font-size:13px}
 .mesnav button{padding:3px 9px}.mesnav b{font-size:12px;min-width:64px}
 #btnSync{font-size:12px;padding:5px 10px}
@@ -880,6 +880,7 @@ render();
 <style id="portrait-fix-v4">
 html,body{min-height:100dvh;width:100%;overflow-x:hidden}
 .shell{min-height:100dvh;width:100%}
+@media(max-width:900px){.shell{display:block !important;grid-template-columns:1fr !important;width:100% !important}.content{width:100% !important;max-width:100% !important}}
 @media(max-width:760px){
   header.top{
     display:flex !important;
