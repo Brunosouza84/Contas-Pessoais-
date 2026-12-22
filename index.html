@@ -48,7 +48,7 @@ form.card{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #ts{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom));background:var(--s2);border:1px solid var(--b);border-radius:10px;padding:8px 12px;gap:10px;align-items:center;z-index:8;max-width:92%}
 
 body{padding:0;font-family:"Inter",-apple-system,system-ui,"Segoe UI",sans-serif}
-.shell{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+.shell{display:grid;grid-template-columns:232px 1fr;min-height:100dvh}
 .side{background:var(--s);border-right:1px solid var(--b);padding:22px 14px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh;overflow-y:auto}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;padding:0 8px;letter-spacing:-.02em}
 .brand i{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-contrast);display:grid;place-items:center;font-style:normal;font-size:18px}
@@ -877,190 +877,155 @@ render=function(){
 $("cad").innerHTML="";$("cad").style.display="none";
 render();
 </script>
-<style id="portrait-fix-v3">
-@media(max-width:699px){
-  /* Header estilo Dinzo: avatar + saudação à esquerda, mês + olho + sino à direita */
+<style id="portrait-fix-v4">
+html,body{min-height:100dvh;width:100%;overflow-x:hidden}
+.shell{min-height:100dvh;width:100%}
+@media(max-width:760px){
   header.top{
-    display:flex;
-    flex-direction:row;
-    flex-wrap:nowrap;
-    align-items:center;
-    justify-content:space-between;
-    gap:8px;
-    padding:12px 14px 8px;
-    background:transparent;
-    border:0;
+    display:flex !important;
+    flex-direction:row !important;
+    flex-wrap:nowrap !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:6px !important;
+    padding:10px 12px 6px !important;
+    width:100% !important;
   }
-  header.top #hello{min-width:0;flex:1 1 auto}
-  header.top .hi{display:flex;align-items:center;gap:10px;min-width:0}
-  header.top #av{width:38px;height:38px;font-size:15px;flex:none}
+  header.top #hello{
+    flex:1 1 auto !important;
+    min-width:0 !important;
+    overflow:hidden !important;
+  }
+  header.top .hi{
+    display:flex !important;
+    align-items:center !important;
+    gap:8px !important;
+    min-width:0 !important;
+  }
+  header.top #av{
+    width:34px !important;
+    height:34px !important;
+    font-size:14px !important;
+    flex:none !important;
+  }
   header.top h1{
-    font-size:17px;
-    font-weight:700;
-    line-height:1.2;
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
-    letter-spacing:-.02em;
+    font-size:16px !important;
+    font-weight:700 !important;
+    line-height:1.15 !important;
+    white-space:nowrap !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+    margin:0 !important;
   }
-  header.top .m{display:none}
+  header.top .m{display:none !important}
   header.top .tools{
-    display:flex;
-    align-items:center;
-    gap:4px;
-    flex-wrap:nowrap;
-    flex:none;
+    display:flex !important;
+    flex-direction:row !important;
+    flex-wrap:nowrap !important;
+    align-items:center !important;
+    gap:2px !important;
+    flex:none !important;
   }
   header.top .mesnav{
-    background:transparent;
-    border:0;
-    padding:0;
-    gap:0;
+    display:inline-flex !important;
+    align-items:center !important;
+    background:transparent !important;
+    border:0 !important;
+    padding:0 !important;
+    gap:0 !important;
   }
   header.top .mesnav button{
-    padding:4px 3px;
-    font-size:14px;
-    color:var(--m);
+    padding:2px 3px !important;
+    font-size:14px !important;
+    line-height:1 !important;
+    border:0 !important;
+    background:transparent !important;
+    color:var(--m) !important;
   }
   header.top .mesnav b{
-    min-width:0;
-    font-size:13px;
-    font-weight:600;
-    color:var(--t);
-    padding:0 2px;
+    min-width:0 !important;
+    font-size:12px !important;
+    font-weight:600 !important;
+    padding:0 2px !important;
+    white-space:nowrap !important;
   }
   header.top .eye,header.top #bell{
-    width:32px;height:32px;
-    background:transparent;
-    border:0;
-    color:var(--t);
-    font-size:17px;
-    display:inline-grid;
-    place-items:center;
+    width:28px !important;
+    height:28px !important;
+    padding:0 !important;
+    background:transparent !important;
+    border:0 !important;
+    font-size:16px !important;
+    display:inline-grid !important;
+    place-items:center !important;
+    flex:none !important;
   }
-  header.top #bell sup{top:1px;right:1px;font-size:9px;padding:0 4px}
+  header.top .eye svg{width:17px !important;height:17px !important}
+  header.top #bell sup{top:0 !important;right:0 !important;font-size:9px !important;padding:0 3px !important}
   header.top #btnSync{
-    display:inline-flex;
-    width:26px;height:26px;
-    padding:0;
-    background:transparent;
-    border:0;
-    justify-content:center;
-    flex:none;
+    display:inline-flex !important;
+    width:22px !important;
+    height:22px !important;
+    padding:0 !important;
+    background:transparent !important;
+    border:0 !important;
+    justify-content:center !important;
+    flex:none !important;
   }
-  header.top #btnSync #syncTxt{display:none}
-  header.top #btnSync .dot{width:8px;height:8px;margin:0}
+  header.top #btnSync #syncTxt{display:none !important}
+  header.top #btnSync .dot{width:8px !important;height:8px !important;margin:0 !important}
 
-  /* Conteúdo principal */
-  .page{padding:4px 14px 118px !important}
-  .dz{max-width:100%;gap:12px}
-
-  /* Banner amarelo suave */
+  .page{
+    width:100% !important;
+    max-width:100% !important;
+    padding:4px 12px 116px !important;
+  }
+  .dz{
+    max-width:100% !important;
+    width:100% !important;
+    gap:10px !important;
+  }
   .dz .step{
-    background:#fff7e0;
-    border:1px solid #f4e2b3;
-    border-radius:16px;
-    padding:12px 14px;
-    gap:12px;
-    font-size:13px;
-    line-height:1.3;
-    box-shadow:0 2px 8px #00000006;
+    background:#fff7e0 !important;
+    border:1px solid #f4e2b3 !important;
+    border-radius:14px !important;
+    padding:10px 12px !important;
+    gap:10px !important;
   }
-  .dz .step b{font-size:13.5px}
-
-  /* Cartões brancos limpos */
   .dz .x{
-    border-radius:18px;
-    padding:16px;
-    box-shadow:0 4px 16px #1b3a6b0a;
-    border:1px solid var(--b);
+    width:100% !important;
+    border-radius:16px !important;
+    padding:14px !important;
   }
-  .dz .val{
-    font-size:32px;
-    font-weight:800;
-    letter-spacing:-.03em;
-    margin:4px 0 2px;
-  }
-  .dz .val small{font-size:19px;font-weight:600;color:var(--m)}
+  .dz .val{font-size:30px !important;line-height:1.1 !important}
+  .dz .val small{font-size:17px !important}
   .dz .two{
-    grid-template-columns:1fr 1fr;
-    gap:10px;
-    margin:10px 0 8px;
+    grid-template-columns:1fr 1fr !important;
+    gap:8px !important;
   }
-  .dz .two div{
-    background:var(--s2);
-    border-radius:12px;
-    padding:10px 12px;
-    font-size:12px;
-    color:var(--m);
-  }
-  .dz .two b{font-size:18px;margin-top:2px;letter-spacing:-.02em}
+  .dz .two div{padding:9px 10px !important}
+  .dz .two b{font-size:16px !important}
 
-  /* Lista Próximos 30 dias */
-  .dz .it{gap:12px;padding:12px 0}
-  .dz .dt{
-    width:40px;
-    background:transparent;
-    padding:0;
-    font-size:16px;
-    font-weight:800;
-    line-height:1.1;
-  }
-  .dz .dt small{font-size:9px;font-weight:600;color:var(--m);margin-top:1px}
-  .dz .it .n b{font-size:14px;font-weight:700;margin-bottom:2px}
-  .dz .it .n span{font-size:12px;display:block}
-  .dz .it > span.at{font-size:13.5px;font-weight:700;white-space:nowrap}
-  .dz .ck{width:28px;height:28px;border:1px solid var(--b);background:var(--s);color:var(--m);font-size:13px;flex:none}
-
-  /* Barra de navegação flutuante + botão redondo */
   #dzn{
-    left:16px;right:16px;
-    bottom:calc(12px + env(safe-area-inset-bottom));
-    gap:10px;
-    align-items:center;
+    left:12px !important;
+    right:12px !important;
+    bottom:calc(10px + env(safe-area-inset-bottom)) !important;
+    gap:8px !important;
   }
   #dzn nav{
-    margin:0;
-    flex:1;
-    display:flex;
-    justify-content:space-around;
-    background:rgba(255,255,255,.94);
-    backdrop-filter:blur(12px);
-    -webkit-backdrop-filter:blur(12px);
-    border:1px solid var(--b);
-    border-radius:99px;
-    padding:6px 8px;
-    box-shadow:0 10px 30px #1b3a6b1f;
-  }
-  body:not([data-theme="dinzo"]):not([data-theme="buddie"]):not([data-theme="light"]) #dzn nav{
-    background:var(--s);
+    padding:4px 6px !important;
+    gap:2px !important;
   }
   #dzn nav button{
-    border:0;
-    background:none;
-    border-radius:99px;
-    font-size:19px;
-    width:44px;height:40px;
-    padding:0;
-    display:grid;
-    place-items:center;
-    color:var(--m);
-  }
-  #dzn nav button.on{
-    background:#1269c91c;
-    color:#1269c9;
+    width:42px !important;
+    height:38px !important;
+    font-size:18px !important;
+    padding:0 !important;
   }
   #dzn .pig{
-    width:54px;height:54px;
-    border-radius:50%;
-    font-size:26px;
-    padding:0;
-    border:1px solid var(--b);
-    background:rgba(255,255,255,.96);
-    box-shadow:0 10px 30px #1b3a6b26;
-    display:grid;
-    place-items:center;
-    flex:none;
+    width:52px !important;
+    height:52px !important;
+    font-size:24px !important;
   }
 }
 </style>
@@ -1085,7 +1050,7 @@ render();
       const h = new Date().getHours(), nome = L("contas_nome") || "";
       $("hello").innerHTML = `<div class="hi"><button id="av" onclick="mudaNome()" aria-label="Seu nome">${esc(nome.charAt(0).toUpperCase()||"🙂")}</button><h1>${h<12?"Bom dia":h<18?"Boa tarde":"Boa noite"}${nome?", "+esc(nome):""}!</h1></div>`;
     }
-    if($("mesnav") && window.innerWidth < 700){
+    if($("mesnav") && window.innerWidth <= 760){
       const nmes = MES[+mes.slice(5) - 1];
       $("mesnav").innerHTML = `<button onclick="mudaMes(-1)" aria-label="Mês anterior">‹</button><b>${nmes}</b><button onclick="mudaMes(1)" aria-label="Próximo mês">›</button>`;
     }
